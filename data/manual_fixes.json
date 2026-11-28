@@ -59,6 +59,64 @@
      "The extractor drops positions taken on continent maps, so trace data never fixed him; Wowhead has no coordinates"
     ]
    }
+  },
+  {
+   "kind": "Quest",
+   "id": 93551,
+   "name": "Praise",
+   "field": "preQuestSingle",
+   "expect": null,
+   "value": [
+    93510
+   ],
+   "provenance": {
+    "source": "Wowhead comment + QuestieDB chain structure",
+    "verified": "2026-11-28",
+    "evidence": [
+     "Wowhead comment (Forever) on the Redridge Veteran of the Third War, reported by the user: appears only after completing Wake Memories (using the Embroidered Scabbard at the Weathered Anchor)",
+     "QuestieDB chain: 92100 Anywhere But Here -> 96550 Battle Recall -> Veteran 255038 offers 92101 Lifted by Legacy (Thousand Needles lift) and 93510 Wake Memories (Redridge anchor); Praise 92102 starts at the Thousand Needles Veteran 255191 at the lift spot, Praise 93551 at the Redridge Veteran 255305 at the anchor",
+     "In game (2026-11-28) Questie showed this Praise in Redridge to a character that had not done Wake Memories"
+    ]
+   }
+  },
+  {
+   "kind": "Quest",
+   "id": 92102,
+   "name": "Praise",
+   "field": "preQuestSingle",
+   "expect": null,
+   "value": [
+    92101
+   ],
+   "provenance": {
+    "source": "QuestieDB chain structure (mirror of 93551)",
+    "verified": "2026-11-28",
+    "evidence": [
+     "QuestieDB chain: 92100 Anywhere But Here -> 96550 Battle Recall -> Veteran 255038 offers 92101 Lifted by Legacy (Thousand Needles lift) and 93510 Wake Memories (Redridge anchor); Praise 92102 starts at the Thousand Needles Veteran 255191 at the lift spot, Praise 93551 at the Redridge Veteran 255305 at the anchor",
+     "Same quest text as 93551; its Veteran stands on the Lifted by Legacy trigger spot (400: 31.93, 23.99 vs 31.91, 24.48), so it follows Lifted by Legacy as 93551 follows Wake Memories"
+    ]
+   }
+  },
+  {
+   "kind": "Quest",
+   "id": 93567,
+   "name": "Ends Meet",
+   "field": "preQuestSingle",
+   "expect": [
+    92102
+   ],
+   "value": [
+    92102,
+    93551
+   ],
+   "provenance": {
+    "source": "QuestieDB chain structure",
+    "verified": "2026-11-28",
+    "evidence": [
+     "QuestieDB chain: 92100 Anywhere But Here -> 96550 Battle Recall -> Veteran 255038 offers 92101 Lifted by Legacy (Thousand Needles lift) and 93510 Wake Memories (Redridge anchor); Praise 92102 starts at the Thousand Needles Veteran 255191 at the lift spot, Praise 93551 at the Redridge Veteran 255305 at the anchor",
+     "Both Praise variants end at Veteran 265375, who starts Ends Meet; with only 92102 required, players taking the Redridge route would never be shown Ends Meet"
+    ]
+   }
   }
  ]
 }

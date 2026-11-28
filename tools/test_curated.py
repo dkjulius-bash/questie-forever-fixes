@@ -227,7 +227,12 @@ fixes = (real or {}).get("fixes") or []
 shape_ok = real is not None and len(fixes) >= 2 and all(
     all(k in e for k in ("kind", "id", "field", "value", "provenance"))
     and all(k in e["provenance"] for k in ("source", "verified", "evidence")) for e in fixes)
-db = FakeDB(Quest={3912: {"name": "Meet at the Grave"}}, Npc={228956: {"name": "S", "spawns": {440: [[55.29, 95.52]]}}})
+expect_rows = {}
+for e in fixes:  # a DB in the state each fix was verified against (field = its 'expect')
+    row = expect_rows.setdefault(e["kind"], {}).setdefault(int(e["id"]), {"name": e.get("name", "?")})
+    if e.get("expect") is not None:
+        row[e["field"]] = ik(e["expect"])
+db = FakeDB(**expect_rows)
 patch, sources, reasons = fresh()
 log = curated.apply_manual_fixes(patch, sources, reasons, db, real or {})
 check("18 real manual_fixes.json loads and applies to expect-state DB", shape_ok

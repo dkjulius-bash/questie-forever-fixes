@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 – 2026-11-28
+
+- "Meet at the Grave" (Videre Elixir chain): QuestieDB is missing the quest's objective, "Videre Elixir Used at Gravestone". Questie now marks the gravestone at the Gadgetzan graveyard (Tanaris 53.8, 29.1), where you drink the elixir.
+- Sebastian Jurgens (Mad Doctor, Tanaris): moved to where he really stands, south of the Tanaris map edge. QuestieDB had him about 30 map units too far north. No zone map covers that spot, so his marker shows on the Kalimdor map, the minimap and the quest arrow, not on the Tanaris map.
+- New curated layer for hand-verified corrections to entries QuestieDB already has (`data/manual_fixes.json`). Each fix records the trace evidence and the stale QuestieDB value it replaces. It stops shipping when QuestieDB matches, and is flagged for re-checking when QuestieDB changes the field.
+- Data regenerated against Questie 12.16.0 / QuestieDB 1.1.7 from 69 recorded sessions (was 45): 14 more NPC spawn fixes, 3 more object spawn fixes and 32 more item drop sources from QuestieTrace.
+- "Saving the Best for Last" (84204, Horde) and "Anthion's Parting Words" (97449, Alliance) are no longer added, because QuestieDB 1.1.7 now has them. Their class restrictions still ship.
+
 ## 0.3.0 – 2026-11-26
 
 - Adds 22 quests that QuestieDB lacks (11 Alliance, 9 Horde, 2 neutral). They include the missing Tier 0.5 "Saving the Best for Last" and "Anthion's Parting Words" variants for both factions, "A Broken Ritual", "The Light and How To Swing It", "A More Fitting Reward", the Orgrimmar and Ironforge "A Quick Craft" chain, "Secret of the Barrow Deeps", "The Broken Glaive" and two "An Epic Ride" variants. 7 of them have no known quest giver yet. They ship without one, so Questie tracks their objectives once the quest is in your log but shows no "!" for them.

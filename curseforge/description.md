@@ -14,19 +14,21 @@ A small companion addon for **Questie** on **WoW Forever**. It adds and corrects
 
 ## What is fixed in this version
 
-Version 0.3.0, generated against Questie 12.15.0 / QuestieDB 1.1.6:
+Version 0.4.0, generated against Questie 12.16.0 / QuestieDB 1.1.7:
 
 | Type | Corrections |
 |---|---|
-| New quests | 22 (11 Alliance, 9 Horde, 2 neutral) |
+| New quests | 20 (10 Alliance, 8 Horde, 2 neutral) |
 | Tier 0.5 class restrictions | 70 |
-| Quest objectives | 1 |
-| NPCs (spawns and quest givers) | 76 |
-| Objects (spawns) | 19 |
-| Items (drop sources and quest items) | 86 |
+| Quest objectives and other quest fixes | 3 |
+| NPCs (spawns and quest givers) | 90 |
+| Objects (spawns) | 22 |
+| Items (drop sources and quest items) | 116 |
 
 Examples:
 
+- **"Meet at the Grave" (Videre Elixir):** Questie now marks the gravestone at the Gadgetzan graveyard where you drink the elixir.
+- **Sebastian Jurgens (Mad Doctor):** moved to where he really stands, south of Tanaris. Look for him on the Kalimdor map and the minimap.
 - **Missing Tier 0.5 quests:** the Forever "Saving the Best for Last" and "Anthion's Parting Words" variants for several classes, on both factions, plus quests like "Karolek", "A Quick Craft" and "The Broken Glaive".
 - **Alliance Strongboxes and Obsidian Chunks:** no spawns in QuestieDB, now added from Wowhead Forever.
 - **Devilsaurs in Un'Goro Crater:** spawn points moved to where they really are.

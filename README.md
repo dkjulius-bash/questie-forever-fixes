@@ -19,14 +19,14 @@ Requires Questie and QuestieDB. To update, replace the folder and `/reload`. To 
 
 ## What it fixes right now
 
-Version 0.3.0, generated against Questie 12.15.0 / QuestieDB 1.1.6, for Alliance and Horde:
+Version 0.4.0, generated against Questie 12.16.0 / QuestieDB 1.1.7 from 69 recorded sessions, for Alliance and Horde:
 
 | Type | Rows | What |
 |---|---|---|
-| Quest | 81 | 22 quests QuestieDB lacks (11 Alliance, 9 Horde, 2 neutral), 70 Tier 0.5 class restrictions (12 of them on the new quests), 1 objective fix |
-| NPC | 76 | 35 spawn fixes from QuestieTrace, 33 from Wowhead tooltips, 8 quest givers that learn the new quests |
-| Object | 19 | 11 spawn fixes from QuestieTrace, 8 from Wowhead tooltips |
-| Item | 86 | 80 drop sources from QuestieTrace, 6 quest-starting or objective items |
+| Quest | 83 | 20 quests QuestieDB lacks (10 Alliance, 8 Horde, 2 neutral), 70 Tier 0.5 class restrictions (10 of them on the new quests), 2 fixes from QuestieTrace, 1 hand-verified objective fix ("Meet at the Grave") |
+| NPC | 90 | 49 spawn fixes from QuestieTrace, 32 from Wowhead tooltips, 8 quest givers that learn the new quests, 1 hand-verified spawn fix (Sebastian Jurgens) |
+| Object | 22 | 14 spawn fixes from QuestieTrace, 8 from Wowhead tooltips |
+| Item | 116 | 112 drop sources from QuestieTrace, 4 quest-starting or objective items |
 
 Examples:
 
@@ -201,9 +201,13 @@ Curated layers, checked in under `data/` and applied by `refresh.py` after the t
 - `gap_fills.json`: entities QuestieDB has no spawns for (all-zones audit, `gap_fill_select.py`; Scourge
   Invasion mobs and redrawn maps excluded). Each ships through the Wowhead tooltip rules only while QuestieDB
   still has no spawns. Instance points become QuestieDB's `{-1, -1}` sentinel.
+- `manual_fixes.json`: hand-verified corrections of a single field on entities QuestieDB already has, with
+  provenance (source, date, evidence) per entry. A fix ships only while QuestieDB still holds the verified-stale
+  value in `expect`; if QuestieDB already matches or has changed the field, it is retired and reported in
+  report.txt section (g).
 
 `Data.lua` rows carry a `-- src:` comment naming their sources, joined by `+`: `trace`, `wh-tooltip`, `wh-page`
-(added quests) and `class-map` (class restrictions).
+(added quests), `class-map` (class restrictions) and `manual` (manual fixes).
 
 ### Release steps
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 – 2026-11-28
+
+- "Praise" (Veteran of the Third War chain): QuestieDB has no prerequisite on either Praise quest, so Questie showed them to everyone level 54 or higher. The Redridge Praise (93551) now requires "Wake Memories", which is how the Veteran appears at the Weathered Anchor. The Thousand Needles Praise (92102) requires "Lifted by Legacy" in the same way.
+- "Ends Meet" (93567) now follows either Praise. QuestieDB only accepted the Thousand Needles one, so players who took the Redridge route were never shown it.
+- Data regenerated from 74 recorded sessions (was 69): 1 more NPC spawn fix and 12 more item drop sources from QuestieTrace, mostly Blackrock Depths, Searing Gorge and the Forever "Undermarket" smugglers.
+
 ## 0.4.0 – 2026-11-28
 
 - "Meet at the Grave" (Videre Elixir chain): QuestieDB is missing the quest's objective, "Videre Elixir Used at Gravestone". Questie now marks the gravestone at the Gadgetzan graveyard (Tanaris 53.8, 29.1), where you drink the elixir.

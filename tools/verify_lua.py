@@ -1,5 +1,6 @@
 """Static verification harness for QuestieForeverFixes (Data.lua + Core.lua) under Lua 5.1 via lupa."""
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -301,7 +302,7 @@ def scenario_f(data):
         check(f"{p.name}: compiles", fn is not None, str(err))
 
 
-SRC_TAGS = ("trace", "wh-tooltip", "wh-page", "class-map")
+SRC_TAGS = ("trace", "wh-tooltip", "wh-page", "class-map", "manual")
 SRC_RE = re.compile(r"-- src: ([a-z-]+(?:\+[a-z-]+)*)\s*$")
 
 
@@ -321,7 +322,7 @@ def scenario_g(data):
     check("every row line carries a -- src comment (%d rows)" % len(lines), lines and not bad, str(bad[:3]))
 
 
-def spawns_bad(d):
+def spawns_bad(d, allow_off_map=frozenset()):
     """Check spawns shape on a data() table; return (rows_checked, [bad row labels])."""
     bad = []
     n = 0
@@ -342,7 +343,8 @@ def spawns_bad(d):
                 for pt in items:
                     x, y = pt[1], pt[2]
                     if not (_num(x) and _num(y)): ok = False; break
-                    if not ((0 <= x <= 100 and 0 <= y <= 100) or (x == -1 and y == -1)): ok = False; break
+                    if not ((0 <= x <= 100 and 0 <= y <= 100) or (x == -1 and y == -1)
+                            or (dt, int(eid)) in allow_off_map): ok = False; break
                     if pt[3] is not None and not _num(pt[3]): ok = False; break
                 if not ok: break
             if not ok:
@@ -353,7 +355,12 @@ def spawns_bad(d):
 def scenario_h(data):
     print("[h] spawns shape")
     s = Scenario(data)
-    n, bad = spawns_bad(s.ns.data())
+    mfp = ROOT / "data" / "manual_fixes.json"
+    allow = set()
+    if mfp.is_file():
+        allow = {(e["kind"], int(e["id"])) for e in json.loads(mfp.read_text(encoding="utf-8")).get("fixes", [])
+                 if e["field"] == "spawns"}
+    n, bad = spawns_bad(s.ns.data(), allow)
     check("all spawns values well-formed (%d checked)" % n, not bad, str(bad[:5]))
 
 
@@ -490,6 +497,9 @@ R.name2 = Q.Get(84195, "name")
 local ob2 = Q.Get(84195, "objectives")
 R.ob2 = ob2 and ob2[3] and ob2[3][2] and ob2[3][2][1]
 R.rc3 = Q.Get(9001, "requiredClasses")
+local te = Q.Get(9001, "triggerEnd")
+R.te1 = te and te[1]
+R.te2 = te and te[2] and te[2][440] and te[2][440][1] and te[2][440][1][2]
 """
 
 
@@ -530,10 +540,12 @@ def scenario_k(_data):
     check("84195 base name kept", R["name2"] == "Saving the Best for Last", str(R["name2"]))
     check("84195 base objectives still readable", R["ob2"] == 16706, str(R["ob2"]))
     check("9001 requiredClasses unchanged (128)", R["rc3"] == 128, str(R["rc3"]))
+    check("9001 triggerEnd[1] == Fixture Event", R["te1"] == "Fixture Event", str(R["te1"]))
+    check("9001 triggerEnd[2][440][1][2] == 29.07", R["te2"] is not None and abs(R["te2"] - 29.07) < 1e-6, str(R["te2"]))
     before = len(out())
     g.SlashCmdList.QUESTIEFOREVERFIXES("")
     txt = "\n".join(out()[before:])
-    check("/qff shows Quest 3", "Quest 3" in txt, txt)
+    check("/qff shows Quest 4", "Quest 4" in txt, txt)
 
 
 def main():

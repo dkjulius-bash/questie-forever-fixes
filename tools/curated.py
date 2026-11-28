@@ -1,5 +1,6 @@
 """Curated data layers merged into the patch: added quests (data/added_quests.json),
-class restrictions (data/class_restrictions.json) and Wowhead gap fills (data/gap_fills.json)."""
+class restrictions (data/class_restrictions.json), Wowhead gap fills (data/gap_fills.json) and
+hand-verified single-field manual fixes (data/manual_fixes.json)."""
 import json
 import os
 
@@ -9,7 +10,7 @@ from qdb_decode import groups, id_list
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 
-SOURCE_ORDER = ("trace", "wh-tooltip", "wh-page", "class-map")
+SOURCE_ORDER = ("trace", "wh-tooltip", "wh-page", "class-map", "manual")
 GROUP_FIELDS = ("startedBy", "finishedBy", "objectives")
 
 
@@ -40,6 +41,40 @@ def _intkeys(v):
             out[int(k) if isinstance(k, str) and k.lstrip("-").isdigit() else k] = x
         return out
     return v
+
+
+def _intkeys_deep(v):
+    if isinstance(v, dict):
+        return {(int(k) if isinstance(k, str) and k.lstrip("-").isdigit() else k): _intkeys_deep(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_intkeys_deep(x) for x in v]
+    return v
+
+
+def _isnum(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _same(a, b, tol=0.006):
+    """Deep equality for QuestieDB values (numbers within tol, {1..n} dict == list)."""
+    if _empty(a) and _empty(b):
+        return True
+    if _isnum(a) and _isnum(b):
+        return abs(a - b) <= tol
+    if isinstance(a, str) and isinstance(b, str):
+        return a == b
+
+    def seq(x):
+        if isinstance(x, dict) and x and set(x) == set(range(1, len(x) + 1)):
+            return [x[i] for i in range(1, len(x) + 1)]
+        return x
+    a, b = seq(a), seq(b)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_same(x, y, tol) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        a, b = _intkeys_deep(a), _intkeys_deep(b)
+        return set(a) == set(b) and all(_same(a[k], b[k], tol) for k in a)
+    return a == b
 
 
 def effective_row(entry):
@@ -181,6 +216,48 @@ def apply_class_restrictions(patch, sources, reasons, db, data):
         reasons.append(("Quest", qid, "requiredClasses", "class-restriction"))
         add_source(sources, "Quest", qid, "class-map")
         log.append("%d %s %s -> %s (%s) via %s" % (qid, e.get("faction", "?"), e.get("name", "?"), e.get("class", "?"), mask, e.get("method", "?")))
+    return log
+
+
+def apply_manual_fixes(patch, sources, reasons, db, data):
+    log = []
+    fixes = sorted(data.get("fixes") or [], key=lambda e: (e["kind"], int(e["id"]), e["field"]))
+    for e in fixes:
+        kind, eid, field = e["kind"], int(e["id"]), e["field"]
+        name = e.get("name", "?")
+        value = _intkeys_deep(e["value"])
+        expect = _intkeys_deep(e.get("expect"))
+        label = "%s %d %s %s" % (kind, eid, name, field)
+        dbrow = db.get(kind, eid)
+        if dbrow is None:
+            log.append("skip %s: not in QuestieDB" % label)
+            continue
+        cur = dbrow.get(field)
+        if _same(cur, value):
+            log.append("retired %s: QuestieDB already matches" % label)
+            continue
+        if not _same(cur, expect):
+            log.append("retired %s: QuestieDB changed it since verification (now %s); re-verify" % (
+                label, json.dumps(cur, default=str)))
+            continue
+        tmp = []
+        out = patch_policy.validate_row(kind, eid, {field: value}, db, tmp)
+        if field not in out:
+            log.append("%s: invalid value dropped" % label)
+            reasons.append((kind, eid, field, "invalid-dropped"))
+            continue
+        prow = patch[kind].setdefault(eid, {})
+        if field in prow:
+            log.append("%s: replaces the %s value" % (label, sources[kind].get(eid, "?")))
+        for op in (field + "_add", field + "_remove"):
+            if op in prow:
+                del prow[op]
+                log.append("%s: dropped %s (QuestieDB rejects a replacement and an operation on one field)" % (label, op))
+        prow[field] = out[field]
+        _drop_reasons(reasons, kind, eid, {field, field + "_add", field + "_remove"})
+        reasons.append((kind, eid, field, "manual-fix"))
+        add_source(sources, kind, eid, "manual")
+        log.append("applied %s" % label)
     return log
 
 

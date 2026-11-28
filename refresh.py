@@ -473,14 +473,21 @@ def main():
     if cr is not None:
         cr_log = curated.apply_class_restrictions(patch, sources, reasons, db, cr)
         extras["(e) Class restrictions"] = cr_log
-    if aq is not None or cr is not None or "(f) Location gap fills" in extras:
+    mf = curated.load("manual_fixes.json")
+    mf_log = []
+    if mf is not None:
+        mf_log = curated.apply_manual_fixes(patch, sources, reasons, db, mf)
+        extras["(g) Manual fixes"] = mf_log
+    if aq is not None or cr is not None or mf is not None or "(f) Location gap fills" in extras:
         n_added = sum(1 for l in aq_log if l.startswith("added "))
         n_ret = sum(1 for l in aq_log if l.startswith("retired "))
         n_giver = sum(1 for k in ("Npc", "Object") for v in sources[k].values() if "wh-page" in v.split("+"))
         n_item = sum(1 for v in sources["Item"].values() if "wh-page" in v.split("+"))
         n_cls = sum(1 for l in cr_log if not l.startswith("skip"))
         print("Curated: %d quests added (%d retired), %d giver rows, %d items; %d class restrictions; %d gap fills (%d skipped)" % (
-            n_added, n_ret, n_giver, n_item, n_cls, gf_done, gf_skipped))
+            n_added, n_ret, n_giver, n_item, n_cls, gf_done, gf_skipped)
+            + "; %d manual fixes (%d retired)" % (
+                sum(1 for l in mf_log if l.startswith("applied ")), sum(1 for l in mf_log if l.startswith("retired "))))
     invalid = sum(1 for r in reasons if r[3] == "invalid-dropped")
     if invalid:
         print("WARNING: %d invalid extracted fields dropped (see report)" % invalid)

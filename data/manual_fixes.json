@@ -1,0 +1,64 @@
+{
+ "_comment": "Hand-verified corrections to fields of entities QuestieDB already has. Each fix replaces one field and ships only while the installed QuestieDB still holds the stale value in 'expect' (null = field absent/empty). refresh.py retires a fix when QuestieDB already matches 'value' or when QuestieDB changed the field since verification (re-verify then). Group/zone keys are strings in JSON and become integers.",
+ "fixes": [
+  {
+   "kind": "Quest",
+   "id": 3912,
+   "name": "Meet at the Grave",
+   "field": "triggerEnd",
+   "expect": null,
+   "value": [
+    "Videre Elixir Used at Gravestone",
+    {
+     "440": [
+      [
+       53.82,
+       29.07
+      ]
+     ]
+    }
+   ],
+   "provenance": {
+    "source": "QuestieTrace session 2026-11-28_18-57-16 (Paladin)",
+    "verified": "2026-11-28",
+    "evidence": [
+     "UI_INFO_MESSAGE 'Videre Elixir Used at Gravestone: 1/1' and QUEST_WATCH_UPDATE 3912 at PLAYER_DEAD at the gravestone",
+     "C_QuestLog.GetQuestsOnMap: numObjectives=1, Blizzard POI on Tanaris (uiMap 1446) at 53.82, 29.07; player stood at 53.93, 28.76",
+     "QuestieDB row has no objectives and no triggerEnd, so Questie shows no marker for the step"
+    ]
+   }
+  },
+  {
+   "kind": "Npc",
+   "id": 228956,
+   "name": "Sebastian Jurgens",
+   "field": "spawns",
+   "expect": {
+    "440": [
+     [
+      55.29,
+      95.52
+     ]
+    ]
+   },
+   "value": {
+    "440": [
+     [
+      65.01,
+      125.33
+     ]
+    ]
+   },
+   "provenance": {
+    "source": "QuestieTrace session 2026-11-28_18-57-16 (Paladin)",
+    "verified": "2026-11-28",
+    "evidence": [
+     "Tooltip and quest greeting while C_Map.GetBestMapForUnit = 1414 (Kalimdor; no zone map covers the spot) at continent 0.5916, 0.9962",
+     "Tanaris rect on Kalimdor (map_hierarchy dump): minX 0.469713, maxX 0.657214, minY 0.761209, maxY 0.948710 -> Tanaris 65.01, 125.33 (south of the Tanaris map edge)",
+     "Questie/HereBeDragons convert zone coordinates linearly without clamping: the pin shows on the Kalimdor map, the minimap and in distance/arrow logic, not on the Tanaris zone map",
+     "The extractor drops positions taken on continent maps, so trace data never fixed him; Wowhead has no coordinates"
+    ]
+   }
+  }
+ ]
+}

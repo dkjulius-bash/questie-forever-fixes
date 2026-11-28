@@ -71,7 +71,7 @@ def build_report(patch, reasons, extracted, db, meta, sources=None, extras=None)
             c = Counter(sources[kind].values())
             P("  %-7s %s" % (kind, "   ".join("%s=%d" % (s, c[s]) for s in sorted(c)) or "(none)"))
         whr = Counter((k, f, r) for k, _, f, r in reasons
-                      if r.startswith("wh-") or r in ("new-quest", "new-quest-giver", "new-quest-item", "class-restriction"))
+                      if r.startswith("wh-") or r in ("new-quest", "new-quest-giver", "new-quest-item", "class-restriction", "manual-fix"))
         P("  curated/wh reasons per field:")
         for (k, f, r), n in sorted(whr.items()):
             P("    %-7s %-18s %-16s %d" % (k, f, r, n))

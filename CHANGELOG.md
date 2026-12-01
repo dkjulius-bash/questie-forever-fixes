@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 – 2026-12-01
+
+- Data regenerated from 98 recorded sessions (was 74): 15 more NPC spawn fixes and 30 more item drop sources from QuestieTrace.
+- Mount Hyjal: more spawn points for kill targets that QuestieDB lists at a single spot, among them Felguard Sentinel ("Stemming the Demon Tide"), Predatory Hyjal Stag ("Prey and Predator"), Deadwood Totemic ("Deal Dread to Deadwood"), Ashen Acolyte ("Taste of Ash") and Awakened Fel Ash Slime ("Amalgamated Marrow").
+- Lookout Captain Lolo Longstriker (Searing Gorge, turn-in for "WANTED: Overseer Maltorius") moved to where he stands.
+- Removed the unused placeholder quest "Praise from the Emerald Circle <NYI>" (7741), which 0.4.1 added by mistake. New quests seen only in recordings now ship only if they have a quest giver and are not marked <NYI>.
+
 ## 0.4.1 – 2026-11-28
 
 - "Praise" (Veteran of the Third War chain): QuestieDB has no prerequisite on either Praise quest, so Questie showed them to everyone level 54 or higher. The Redridge Praise (93551) now requires "Wake Memories", which is how the Veteran appears at the Weathered Anchor. The Thousand Needles Praise (92102) requires "Lifted by Legacy" in the same way.

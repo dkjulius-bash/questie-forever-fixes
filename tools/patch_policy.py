@@ -124,6 +124,17 @@ def _spawn_patch(kind, eid, ext_row, dbrow, extracted):
     return out, reasons
 
 
+def _unusable_new_quest(row):
+    """A trace-only quest QuestieDB lacks ships only if it has a starter and is not a <NYI> placeholder.
+    Without a starter Questie can never show it; <NYI> rows are unused server data (e.g. 7741)."""
+    if "<NYI>" in (row.get("name") or ""):
+        return True
+    ids = []
+    for f in ("startedBy", "startedBy_add"):
+        _collect_ints(row.get(f), ids)
+    return not ids
+
+
 def build_patch(extracted, db):
     patch = {k: {} for k in ("Quest", "Npc", "Object", "Item")}
     reasons = []
@@ -132,6 +143,9 @@ def build_patch(extracted, db):
             dbrow = db.get(kind, eid)
             out = {}
             if dbrow is None:
+                if kind == "Quest" and _unusable_new_quest(row):
+                    reasons.append((kind, eid, "*", "new-quest-blocked"))
+                    continue
                 out = dict(row)
                 for f in out:
                     reasons.append((kind, eid, f, "new-entity"))
@@ -143,7 +157,7 @@ def build_patch(extracted, db):
     # reasons for dropped rows/fields are filtered to what survives (invalid-dropped kept)
     keep = []
     for kind, eid, f, r in reasons:
-        if r == "invalid-dropped" or f in patch[kind].get(eid, {}):
+        if r in ("invalid-dropped", "new-quest-blocked") or f in patch[kind].get(eid, {}):
             keep.append((kind, eid, f, r))
     return patch, keep
 

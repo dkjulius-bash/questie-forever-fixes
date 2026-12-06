@@ -36,8 +36,8 @@
    "expect": {
     "440": [
      [
-      55.29,
-      95.52
+      59.2,
+      99.6
      ]
     ]
    },
@@ -51,12 +51,13 @@
    },
    "provenance": {
     "source": "QuestieTrace session 2026-11-28_18-57-16 (Paladin)",
-    "verified": "2026-11-28",
+    "verified": "2026-12-06",
     "evidence": [
      "Tooltip and quest greeting while C_Map.GetBestMapForUnit = 1414 (Kalimdor; no zone map covers the spot) at continent 0.5916, 0.9962",
      "Tanaris rect on Kalimdor (map_hierarchy dump): minX 0.469713, maxX 0.657214, minY 0.761209, maxY 0.948710 -> Tanaris 65.01, 125.33 (south of the Tanaris map edge)",
      "Questie/HereBeDragons convert zone coordinates linearly without clamping: the pin shows on the Kalimdor map, the minimap and in distance/arrow logic, not on the Tanaris zone map",
-     "The extractor drops positions taken on continent maps, so trace data never fixed him; Wowhead has no coordinates"
+     "The extractor drops positions taken on continent maps, so trace data never fixed him; Wowhead has no coordinates",
+     "2026-12-06: QuestieDB 1.1.10 moved him to Tanaris 59.2,99.6, still on the zone map and about 26 units north of the observed spot; the trace-derived value stands"
     ]
    }
   },

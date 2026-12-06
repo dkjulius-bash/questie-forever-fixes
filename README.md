@@ -19,14 +19,14 @@ Requires Questie and QuestieDB. To update, replace the folder and `/reload`. To 
 
 ## What it fixes right now
 
-Version 0.4.2, generated against Questie 12.16.0 / QuestieDB 1.1.7 from 98 recorded sessions, for Alliance and Horde:
+Version 0.4.3, generated against Questie 12.18.0 / QuestieDB 1.1.10 from 135 recorded sessions, for Alliance and Horde:
 
 | Type | Rows | What |
 |---|---|---|
-| Quest | 85 | 20 quests QuestieDB lacks (10 Alliance, 8 Horde, 2 neutral), 70 Tier 0.5 class restrictions (10 of them on the new quests), 1 fix from QuestieTrace, 4 hand-verified fixes ("Meet at the Grave" objective; prerequisites for both "Praise" quests and "Ends Meet") |
-| NPC | 106 | 65 spawn fixes from QuestieTrace, 32 from Wowhead tooltips, 8 quest givers that learn the new quests, 1 hand-verified spawn fix (Sebastian Jurgens) |
-| Object | 22 | 14 spawn fixes from QuestieTrace, 8 from Wowhead tooltips |
-| Item | 158 | 154 drop sources from QuestieTrace, 4 quest-starting or objective items |
+| Quest | 22 | 13 quests QuestieDB lacks (6 Alliance, 5 Horde, 2 neutral), 9 Tier 0.5 class restrictions (7 of them on the new quests), 3 fixes from QuestieTrace, 4 hand-verified fixes ("Meet at the Grave" objective; prerequisites for both "Praise" quests and "Ends Meet") |
+| NPC | 116 | 75 spawn and turn-in fixes from QuestieTrace, 32 from Wowhead tooltips, 8 quest givers that learn the new quests, 1 hand-verified spawn fix (Sebastian Jurgens) |
+| Object | 23 | 15 spawn and turn-in fixes from QuestieTrace, 8 from Wowhead tooltips |
+| Item | 226 | 222 drop sources from QuestieTrace, 4 quest-starting or objective items |
 
 Examples:
 

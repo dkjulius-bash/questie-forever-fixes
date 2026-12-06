@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.3 – 2026-12-06
+
+- Built against Questie 12.18.0 / QuestieDB 1.1.10. QuestieDB now has most of the Tier 0.5 class restrictions and 9 of the quests this addon added ("Saving the Best for Last", "Anthion's Parting Words", "An Epic Ride", "A Quick Craft" variants), so those patches are gone and QuestieDB's own data is used. Quest patches drop from 85 to 22.
+- Data regenerated from 135 recorded sessions (was 98).
+- "Stormwind Rendezvous" (Onyxia attunement) can be handed in to Squire Rowe, and "Red Bag Blues" at its object turn-in.
+- Mount Hyjal: more spawn points for Forgotten Soldier ("Blight No More"), Predatory Hyjal Stag ("Prey and Predator") and Fayran Elthas ("Bait the Beast").
+- Sebastian Jurgens: QuestieDB moved him, but still not to where he stands south of the Tanaris map edge, so the hand-verified position stays.
+- 68 more item drop sources from recordings.
+
 ## 0.4.2 – 2026-12-01
 
 - Data regenerated from 98 recorded sessions (was 74): 15 more NPC spawn fixes and 30 more item drop sources from QuestieTrace.
